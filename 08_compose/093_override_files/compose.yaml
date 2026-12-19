@@ -1,0 +1,9 @@
+name: learn-override
+
+services:
+  app:
+    image: alpine:3.25
+    command: sh -c 'echo "mode=$$MODE level=$$LEVEL"'
+    environment:
+      MODE: base
+      LEVEL: "1"

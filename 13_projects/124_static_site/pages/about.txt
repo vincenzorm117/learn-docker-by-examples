@@ -1,0 +1,3 @@
+About
+Each page starts as a text file. Its first line becomes the title, and every
+other line becomes a paragraph.

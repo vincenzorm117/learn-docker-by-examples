@@ -1,0 +1,7 @@
+name: learn-runexec
+
+services:
+  web:
+    image: nginx:1.30-alpine
+  tools:
+    image: alpine:3.25

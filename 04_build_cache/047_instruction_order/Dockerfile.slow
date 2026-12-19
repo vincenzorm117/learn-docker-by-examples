@@ -1,0 +1,5 @@
+FROM alpine:3.25
+WORKDIR /app
+COPY . .
+RUN echo "installing $(cat deps.txt | tr '\n' ' ')" && sleep 3
+CMD ["sh", "learn-app.sh"]

@@ -1,0 +1,4 @@
+# The build needs only the generator and the pages.
+*
+!build.py
+!pages/

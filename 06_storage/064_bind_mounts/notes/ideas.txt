@@ -1,0 +1,2 @@
+Docker volumes are stored by Docker.
+Bind mounts are folders of your own.

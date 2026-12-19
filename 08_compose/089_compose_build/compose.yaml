@@ -1,0 +1,7 @@
+name: learn-build
+
+services:
+  app:
+    # Build the image from the Dockerfile in this folder, instead of using a
+    # ready-made one. Compose names it learn-build-app.
+    build: .

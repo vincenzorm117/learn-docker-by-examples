@@ -1,0 +1,15 @@
+name: learn-volumes
+
+services:
+  counter:
+    image: alpine:3.25
+    # Adds a line to /data/visits.txt, then counts the lines.
+    command: sh -c 'echo visit >> /data/visits.txt; wc -l < /data/visits.txt'
+    volumes:
+      # volume name : path in the container
+      - data:/data
+
+# Named volumes the services use. Compose creates them, and names them
+# project_volume: learn-volumes_data.
+volumes:
+  data:

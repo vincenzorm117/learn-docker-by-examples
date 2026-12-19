@@ -1,0 +1,6 @@
+# Used only when named with -f.
+services:
+  app:
+    environment:
+      MODE: production
+      LEVEL: "3"

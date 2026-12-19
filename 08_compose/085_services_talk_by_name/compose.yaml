@@ -1,0 +1,8 @@
+name: learn-talk
+
+services:
+  web:
+    image: nginx:1.30-alpine
+  client:
+    image: alpine:3.25
+    command: wget -q -O - http://web

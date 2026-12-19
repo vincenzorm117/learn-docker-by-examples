@@ -1,0 +1,8 @@
+name: learn-config
+
+services:
+  web:
+    image: nginx:1.30-alpine
+    # A typo: the setting is called ports.
+    port:
+      - "8080:80"

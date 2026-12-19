@@ -1,0 +1,12 @@
+name: learn-scale
+
+services:
+  web:
+    image: nginx:1.30-alpine
+    # No ports: and no container_name: here. Several copies of a service
+    # cannot all take the same host port, or the same name.
+
+  client:
+    image: alpine:3.25
+    # Looks up the name web, which now stands for every copy of it.
+    command: sh -c 'getent ahostsv4 web | cut -d " " -f 1 | sort -u'

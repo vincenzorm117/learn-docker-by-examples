@@ -1,0 +1,11 @@
+name: learn-profiles
+
+services:
+  web:
+    image: nginx:1.30-alpine
+
+  # Only started when the debug profile is chosen.
+  debugger:
+    image: alpine:3.25
+    command: sleep 300
+    profiles: [debug]

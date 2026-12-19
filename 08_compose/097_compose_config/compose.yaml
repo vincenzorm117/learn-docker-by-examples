@@ -1,0 +1,10 @@
+name: learn-config
+
+services:
+  web:
+    image: nginx:${NGINX_VERSION:-1.30}-alpine
+    ports:
+      - "8080:80"
+  worker:
+    image: alpine:3.25
+    command: sleep 300

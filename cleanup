@@ -1,0 +1,30 @@
+#!/bin/sh
+# Remove everything the lessons and quizzes created: ./cleanup
+#
+# Every container, volume, network and image the course makes has a name that
+# starts with learn- (or localhost:5001/learn- for the registry lessons), and
+# only those are removed. Nothing else on your machine is touched. Images that
+# lessons pull, such as alpine:3.25, are kept, so they need not be downloaded
+# again.
+
+remove() {
+    kind=$1
+    shift
+    [ -n "$names" ] || return 0
+    echo "removing $kind:" $names
+    "$@" $names >/dev/null
+}
+
+names=$(docker ps -a --format '{{.Names}}' | grep '^learn-')
+remove containers docker rm -f
+
+names=$(docker volume ls --format '{{.Name}}' | grep '^learn-')
+remove volumes docker volume rm -f
+
+names=$(docker network ls --format '{{.Name}}' | grep '^learn-')
+remove networks docker network rm
+
+names=$(docker image ls --format '{{.Repository}}:{{.Tag}}' | grep -E '^(localhost:5001/)?learn-')
+remove images docker image rm -f
+
+echo "done"

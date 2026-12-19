@@ -1,0 +1,21 @@
+name: learn-networks
+
+services:
+  # The web server sits on both networks, so it can talk to both sides.
+  web:
+    image: nginx:1.30-alpine
+    networks: [front, back]
+
+  # The database stand-in is only on the back network.
+  db:
+    image: nginx:1.30-alpine
+    networks: [back]
+
+  # The visitor is only on the front network.
+  visitor:
+    image: alpine:3.25
+    networks: [front]
+
+networks:
+  front:
+  back:

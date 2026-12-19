@@ -1,0 +1,8 @@
+name: learn-ports
+
+services:
+  web:
+    image: nginx:1.30-alpine
+    ports:
+      # host port : container port, as with docker run -p
+      - "8080:80"

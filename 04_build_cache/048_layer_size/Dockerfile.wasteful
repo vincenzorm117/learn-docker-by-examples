@@ -1,0 +1,4 @@
+FROM alpine:3.25
+RUN head -c 20000000 /dev/urandom > /tmp/big.bin
+RUN wc -c /tmp/big.bin
+RUN rm /tmp/big.bin

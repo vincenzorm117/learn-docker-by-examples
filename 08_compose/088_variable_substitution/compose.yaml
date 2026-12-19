@@ -1,0 +1,7 @@
+name: learn-vars
+
+services:
+  app:
+    # Compose fills these in before it does anything else.
+    image: alpine:${ALPINE_VERSION}
+    command: echo "${GREETING:-hello}, ${NAME:-world}"

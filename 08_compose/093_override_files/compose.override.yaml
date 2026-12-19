@@ -1,0 +1,5 @@
+# Read automatically, after compose.yaml, when no -f is given.
+services:
+  app:
+    environment:
+      MODE: development

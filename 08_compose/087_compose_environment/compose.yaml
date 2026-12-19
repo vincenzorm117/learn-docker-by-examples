@@ -1,0 +1,13 @@
+name: learn-env
+
+services:
+  app:
+    image: alpine:3.25
+    command: sh -c 'echo "$$GREETING from $$CITY, in $$LANGUAGE"'
+    # Variables written out in the file.
+    environment:
+      GREETING: hello
+      CITY: Lisbon
+    # More variables, read from a file of NAME=value lines.
+    env_file:
+      - settings.env

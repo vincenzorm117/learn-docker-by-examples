@@ -1,0 +1,4 @@
+# Files and folders that are not sent to the build, one pattern per line.
+*.log
+secrets
+lesson.sh

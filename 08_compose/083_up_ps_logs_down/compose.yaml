@@ -1,0 +1,5 @@
+name: learn-updown
+
+services:
+  web:
+    image: nginx:1.30-alpine

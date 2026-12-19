@@ -1,0 +1,10 @@
+# The project's name. Docker Compose puts it in front of the names of
+# everything it creates, such as the container learn-first-hello-1.
+name: learn-first
+
+# Each service is one kind of container, with the settings you would
+# otherwise give to `docker run`.
+services:
+  hello:
+    image: alpine:3.25
+    command: echo hello from compose

@@ -1,0 +1,21 @@
+name: learn-secrets
+
+services:
+  app:
+    image: alpine:3.25
+    command: cat /etc/app/settings.ini /run/secrets/db_password
+    configs:
+      # Mounted where the program expects its settings.
+      - source: settings
+        target: /etc/app/settings.ini
+    secrets:
+      # Mounted at /run/secrets/db_password.
+      - db_password
+
+configs:
+  settings:
+    file: ./settings.ini
+
+secrets:
+  db_password:
+    file: ./db_password.txt

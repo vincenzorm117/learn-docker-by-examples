@@ -1,0 +1,21 @@
+name: learn-health
+
+services:
+  api:
+    image: python:3.14-alpine
+    # Waits 3 seconds, as a slow server might, before it starts serving.
+    command: sh -c 'sleep 3; python -m http.server 8000'
+    healthcheck:
+      # Healthy once a page can be fetched. The server listens on IPv4
+      # only, so this uses 127.0.0.1: localhost may mean the IPv6 ::1.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8000"]
+      interval: 1s
+      retries: 10
+
+  client:
+    image: alpine:3.25
+    command: wget -q -O /dev/null http://api:8000
+    depends_on:
+      api:
+        # Without this, depends_on only waits for api's container to start.
+        condition: service_healthy

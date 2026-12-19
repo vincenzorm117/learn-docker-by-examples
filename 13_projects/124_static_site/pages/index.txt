@@ -1,0 +1,3 @@
+Welcome
+This site was turned from plain text into HTML while the image was built.
+The finished image holds only nginx and the HTML files.
